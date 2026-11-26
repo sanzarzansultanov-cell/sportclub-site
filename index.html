@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPORT CLUB</title>
+
+    <style>.whatsapp-button {
+    display: inline-block;
+    background: #25D366;
+    color: white;
+    padding: 16px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 20px;
+}
+
+.whatsapp-button:hover {
+    background: #1da851;
+}.booking {
+    padding: 60px 20px;
+    text-align: center;
+    background: #172b3a;
+}
+
+.booking h2 {
+    margin-bottom: 25px;
+    color: #38bdf8;
+}
+
+.booking form {
+    max-width: 450px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.booking input,
+.booking select {
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.booking button {
+    font-weight: bold;
+}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #101820;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: #172b3a;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .hero {
+            min-height: 420px;
+            padding: 100px 20px;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.75)),
+                url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h2 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background: #38bdf8;
+            color: #101820;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+        }
+
+        .trainings {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .trainings h2 {
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #1d3040;
+            border-radius: 15px;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            padding: 18px 18px 8px;
+            color: #38bdf8;
+        }
+
+        .card p {
+            padding: 0 18px 22px;
+            color: #d1d5db;
+        }
+
+        footer {
+            background: #172b3a;
+            text-align: center;
+            padding: 25px;
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 600px) {
+            .hero h2 {
+                font-size: 32px;
+            }
+
+            nav a {
+                margin-left: 8px;
+            }
+        }
+    </style>/* Профессиональное оформление */
+
+html {
+    scroll-behavior: smooth;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.hero {
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero h2 {
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.card {
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #29465c;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(56,189,248,0.2);
+}
+
+.card img {
+    transition: transform 0.4s;
+}
+
+.card:hover img {
+    transform: scale(1.04);
+}
+
+.booking input:focus,
+.booking select:focus {
+    outline: 2px solid #38bdf8;
+}
+
+.booking button {
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.booking button:hover {
+    transform: scale(1.03);
+}
+
+footer {
+    border-top: 1px solid #29465c;
+}
+</head>
+
+<body>
+
+    <header>
+        <h1>SPORT CLUB</h1>
+
+        <nav>
+            <a href="#home">Главная</a>
+            <a href="#training">Тренировки</a>
+            <a href="#contacts">Контакты</a> <a href="#booking">Записаться</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h2>СТАНЬ СИЛЬНЕЕ!</h2>
+        <p>Твоя сила начинается сегодня.</p>
+        <button onclick="document.getElementById('training').scrollIntoView({behavior:'smooth'})">
+            Наши тренировки
+        </button>
+    </section>
+
+    <section class="trainings" id="training">
+        <h2>НАШИ ТРЕНИРОВКИ</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600"
+                     alt="Бокс">
+                <h3>БОКС</h3>
+                <p>Развивай скорость, технику и выносливость.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1555597673-b21d5c935865?w=600"
+                     alt="Боевые искусства">
+                <h3>MMA</h3>
+                <p>Изучай разные направления единоборств.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=600"
+                     alt="Фитнес">
+                <h3>ФИТНЕС</h3>
+                <p>Развивай силу и общую физическую форму.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="contacts"><a
+    href="https://wa.me/7XXXXXXXXXX?text=Здравствуйте!%20Хочу%20записаться%20на%20тренировку."
+    target="_blank"
+    class="whatsapp-button">
+    Написать в WhatsApp
+</a><section class="booking" id="booking"><section style="
+    padding: 65px 20px;
+    text-align: center;
+    background: #101820;
+">
+
+    <h2 style="color:#38bdf8; margin-bottom:25px;">
+        О НАШЕМ КЛУБЕ
+    </h2>
+
+    <p style="
+        max-width:650px;
+        margin:auto;
+        line-height:1.8;
+        color:#cbd5e1;
+    ">
+        SPORT CLUB — место для тех, кто хочет
+        развиваться, становиться сильнее и
+        достигать новых целей.
+
+        Мы предлагаем тренировки по боксу,
+        MMA и фитнесу.
+    </p>
+
+    <h3 style="margin-top:30px;">
+        ТВОЯ ЦЕЛЬ — НАШ ПРИОРИТЕТ!
+    </h3>
+
+</section>
+
+    <h2>ЗАПИШИСЬ НА ТРЕНИРОВКУ</h2>
+
+    <form onsubmit="sendForm(event)">
+
+        <input
+            type="text"
+            placeholder="Твоё имя"
+            required
+        >
+
+        <input
+            type="tel"
+            placeholder="Номер телефона"
+            required
+        >
+
+        <select required>
+            <option value="">Выбери тренировку</option>
+            <option>Бокс</option>
+            <option>MMA</option>
+            <option>Фитнес</option>
+        </select>
+
+        <button type="submit">
+            Записаться
+        </button>
+
+    </form>
+
+</section>
+
+<script>
+function sendForm(event) {.whatsapp-button {
+    display: inline-block;
+    background: #25D366;
+    color: white;
+    padding: 16px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 20px;
+}
+
+.whatsapp-button:hover {
+    background: #1da851;
+}
